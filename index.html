@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suki Workflow · AI automation for Austin businesses</title>
+<meta name="claude:search" content="A one-page website for Suki Workflow, an AI automation service for Austin businesses. Visitors flip switches on a drawn electrical breaker panel to pick chores such as missed-call text-back, AI phone answering, bookings and Google reviews, see a live starting price, then email a quote request or book a free check. Steel-gray panel, copper bus bar, red-orange switches, a handwritten circuit directory card.">
+<meta name="description" content="Suki Workflow sets up AI phone answering, missed-call text-back, booking reminders, review requests, websites and custom automations for Austin businesses. Starting prices shown up front.">
+<meta name="theme-color" content="#e4dfd3">
+<link rel="canonical" href="https://sukiworkflow.github.io/">
+<link rel="icon" href="assets/brand/suki-mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Suki Workflow">
+<meta property="og:title" content="Suki Workflow · AI automation for Austin businesses">
+<meta property="og:description" content="Flip on what you want handled: missed-call text-back, AI phone answering, bookings, reviews and websites. Starting prices shown up front.">
+<meta property="og:url" content="https://sukiworkflow.github.io/">
+<meta property="og:image" content="https://sukiworkflow.github.io/assets/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Suki Workflow: AI automation for Austin businesses">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Suki Workflow","url":"https://sukiworkflow.github.io/","email":"sukiworkflow@gmail.com","logo":"https://sukiworkflow.github.io/assets/brand/icon-512.png","image":"https://sukiworkflow.github.io/assets/brand/og.png","description":"AI phone answering, missed-call text-back, booking reminders, review requests, websites and custom automations for Austin businesses.","areaServed":{"@type":"City","name":"Austin, TX"},"address":{"@type":"PostalAddress","addressLocality":"Austin","addressRegion":"TX","addressCountry":"US"}}</script>
+<link rel="preload" href="assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url("assets/fonts/barlow-condensed-600-latin.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url("assets/fonts/barlow-condensed-800-latin.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url("assets/fonts/barlow-400-latin.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url("assets/fonts/barlow-600-latin.woff2") format("woff2")}
+@font-face{font-family:"Patrick Hand";font-weight:400;font-display:swap;src:url("assets/fonts/patrick-hand-400-latin.woff2") format("woff2")}
+
+:root{
+  --steel:#c4c8c5; --steel-lt:#d4d7d4; --steel-dk:#a9aeab; --steel-edge:#7f8582;
+  --ink:#161718; --ink-2:#2f3332; --on:#d63f18; --on-dk:#b8350f;
+  --copper:#b0662f; --copper-lt:#df9a5f; --card:#efe9da; --pencil:#34332f; --label:#f4f4f0;
+  --wall:#e4dfd3;
+  /* powder-coat grain: tiny dark specks, layered over steel and the wall */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,sans-serif;
+  --f-hand:"Patrick Hand","Comic Sans MS",cursive;
+  --gutter:clamp(.75rem,4vw,3rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--steel-edge) var(--wall)}
+body{margin:0;background:var(--grain),radial-gradient(120% 60rem at 50% 0,#ece8de,var(--wall) 70%) var(--wall);color:var(--ink);font:400 1.0625rem/1.55 var(--f-body);caret-color:var(--on)}
+::selection{background:var(--on);color:#fff}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
+a:hover{text-decoration-color:var(--on)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+img,svg{display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--ink);color:#fff;padding:.75rem 1rem;z-index:20}
+.skip:focus{top:1rem}
+
+/* header: the panel's printed label strip */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(90rem,100% - 2*var(--gutter));margin:0 auto;padding:1rem 0}
+.brand{display:flex;align-items:center;gap:.75rem;min-height:44px;text-decoration:none;line-height:1}
+.brand img{width:46px;height:46px;flex:none;filter:drop-shadow(0 3px 5px rgba(20,24,22,.3))}
+.brand-text{display:flex;flex-direction:column}
+.brand-name{font:800 1.75rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.brand-sub{font:600 .8125rem/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2);margin-top:.3rem}
+.top nav{display:flex;align-items:center;gap:1.25rem}
+.top ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+.top ul a{display:inline-block;padding:.75rem .25rem;font:600 1.0625rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.top ul a:hover{text-decoration:underline;text-decoration-color:var(--on)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.25rem;border:0;border-radius:6px;font:800 1.0625rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:background-color .15s}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--on-dk)}
+.btn-lg{min-height:56px;font-size:1.25rem;padding-inline:1.75rem}
+.btn-light{background:var(--label);color:var(--ink)}
+.btn-light:hover{background:#fff}
+
+/* the panel box: door on the left, dead front with breakers on the right */
+.box{position:relative;display:grid;grid-template-columns:minmax(0,45fr) 2.25rem minmax(0,55fr);width:min(90rem,100% - 2*var(--gutter));margin:0 auto;padding:clamp(.5rem,1.4vw,1.25rem);background:var(--steel-dk);border:2px solid var(--steel-edge);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 22px 44px -22px rgba(20,24,22,.6)}
+.screw{position:absolute;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eef0ee,#8d928f 70%);box-shadow:0 1px 2px rgba(0,0,0,.45)}
+.screw::after{content:"";position:absolute;left:2px;right:2px;top:6px;height:2px;background:#5d625f;transform:rotate(-35deg)}
+.screw.a{top:5px;left:5px}.screw.b{top:5px;right:5px}.screw.c{bottom:5px;left:5px}.screw.d{bottom:5px;right:5px}
+
+.door{background:var(--grain),linear-gradient(155deg,var(--steel-lt),var(--steel) 65%);border-radius:6px;padding:clamp(1.5rem,3.6vw,3.25rem);box-shadow:inset 0 0 0 6px rgba(255,255,255,.22),inset 0 0 0 7px rgba(0,0,0,.12),0 8px 16px -8px rgba(0,0,0,.45)}
+.door-in{position:sticky;top:1.5rem}
+h1{font:800 clamp(3rem,5.7vw,5.75rem)/.9 var(--f-display);text-transform:uppercase;letter-spacing:-.005em;margin:0 0 1.5rem;text-wrap:balance}
+.lede{font-size:clamp(1.125rem,1.4vw,1.3125rem);line-height:1.5;max-width:34ch;margin:0 0 1.25rem}
+.door-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0}
+.door-cta span{font-weight:600}
+
+.directory{margin-top:2rem;max-width:30rem;background:var(--card);border-radius:3px;padding:1rem 1.25rem 1.25rem;transform:rotate(-.6deg);box-shadow:0 1px 2px rgba(0,0,0,.25),0 10px 20px -12px rgba(0,0,0,.4)}
+.dir-title{margin:0 0 .25rem;padding-bottom:.375rem;border-bottom:2px solid var(--ink);font:800 .9375rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.12em}
+.dir-lines{list-style:none;margin:0;padding:0;min-height:8.4rem;font:400 1.3125rem/2.1rem var(--f-hand);color:var(--pencil);background:repeating-linear-gradient(transparent 0 calc(2.1rem - 1px),rgba(52,80,140,.28) calc(2.1rem - 1px) 2.1rem)}
+.dir-lines li{display:flex;gap:.6rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:write .45s cubic-bezier(.2,.8,.2,1) both}
+.dir-lines .dn{min-width:1.1rem;color:var(--on-dk)}
+.dir-lines .empty{color:#4a4740;animation:none}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+.hinge{display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+.hinge span{width:14px;height:64px;border-radius:7px;background:linear-gradient(90deg,#868b88,#e6e9e7 45%,#868b88);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+
+.panel{container:panel/inline-size;display:flex;flex-direction:column;gap:1.25rem;background:var(--grain) var(--steel);border-radius:6px;padding:clamp(.75rem,2.2vw,1.75rem);box-shadow:inset 0 2px 7px rgba(0,0,0,.28)}
+
+/* MAIN: totals + the one action */
+.main{position:sticky;top:.75rem;z-index:3;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.75rem 1.25rem;padding:1rem 1.25rem;background:var(--ink);color:#fff;border-radius:8px;box-shadow:0 12px 24px -12px rgba(0,0,0,.65)}
+.main-tot{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.25rem 1.75rem}
+.main-tot p{margin:0}
+.tl{display:block;font:600 .875rem/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.08em;color:#c9cdca}
+.main-tot strong{font:800 2.25rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.t-note{grid-column:1/-1;margin:0;font-size:.9375rem;line-height:1.4;color:#d9dcda}
+.main-label{position:absolute;top:-.6rem;left:1rem;padding:.1rem .45rem;background:var(--on);color:#fff;font:800 .8125rem/1.2 var(--f-display);letter-spacing:.14em;border-radius:3px}
+.send{display:flex;align-items:center;gap:.75rem;min-height:56px;padding:.5rem 1.25rem .5rem .55rem;background:var(--on);color:#fff;border:0;border-radius:6px;font:800 1.25rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transition:background-color .15s}
+.send:hover{background:var(--on-dk)}
+.panel:not(.live) .send{background:#45494a;color:#e3e6e4}
+.panel:not(.live) .send:hover{background:#55595b}
+.main :focus-visible{outline-color:#fff}
+.main-brk{display:flex;gap:3px;padding:5px;background:var(--ink);border-radius:4px}
+.main-brk span{width:12px;height:30px;border-radius:2px;background:linear-gradient(180deg,#55595b,#2a2c2d)}
+.send-msg{grid-column:1/-1;margin:0;font-size:.9375rem;color:#fff}
+.send-msg a{color:#fff}
+.linkish{padding:0;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+
+/* handle ties: preset sets */
+.ties{display:flex;flex-wrap:wrap;gap:.5rem}
+.ties-title{flex-basis:100%;margin:0;font:600 .9375rem/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.tie{flex:1 1 9rem;min-height:56px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.2rem;padding:.5rem .875rem;background:var(--steel-lt);color:var(--ink);border:2px solid var(--steel-edge);border-radius:6px;font:800 1.125rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;text-align:left;cursor:pointer}
+.tie span{font:600 .9375rem/1.2 var(--f-body);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+.tie span+span{font-weight:400;color:var(--ink-2)}
+.tie:hover{border-color:var(--ink)}
+.tie[aria-pressed="true"]{background:#f4e2da;border-color:var(--on)}
+
+/* breakers on a copper bus bar */
+.breakers{position:relative;display:grid;gap:.5rem;list-style:none;margin:0;padding:0 0 0 1.35rem}
+.breakers::before{content:"";position:absolute;left:.2rem;top:.75rem;bottom:.75rem;width:10px;border-radius:3px;background:linear-gradient(90deg,#7a3f18,var(--copper-lt) 40%,var(--copper) 70%,#7a3f18);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.brk-row{position:relative;display:grid;grid-template-columns:auto 1.5rem minmax(0,1fr) auto;align-items:center;gap:.875rem;width:100%;min-height:64px;padding:.625rem .875rem .625rem .625rem;background:var(--steel-lt);color:var(--ink);border:2px solid transparent;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.18);font:inherit;text-align:left;cursor:pointer;transition:background-color .15s,border-color .15s}
+.brk-row::before{content:"";position:absolute;left:calc(-1.15rem - 2px);top:50%;width:1.15rem;height:8px;margin-top:-4px;border-radius:2px 0 0 2px;background:var(--copper);transition:background-color .15s}
+.brk-row:hover{border-color:var(--ink)}
+.brk-row[aria-checked="true"]{background:#f4e2da;border-color:var(--on)}
+.brk-row[aria-checked="true"]::before{background:var(--on)}
+.brk{position:relative;width:62px;height:40px;border-radius:5px;background:#1b1c1d;box-shadow:inset 0 0 0 2px #303233,0 2px 3px rgba(0,0,0,.35)}
+.brk::before{content:"OFF";position:absolute;top:11px;right:5px;width:24px;height:18px;border-radius:2px;background:#2b2d2e;color:#a7adaa;font:800 .625rem/18px var(--f-display);letter-spacing:.04em;text-align:center}
+.handle{position:absolute;top:5px;left:5px;width:24px;height:30px;border-radius:3px;background:linear-gradient(180deg,#56595b,#2a2c2d);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 3px rgba(0,0,0,.55);transition:transform .16s cubic-bezier(.2,.9,.3,1.3)}
+[aria-checked="true"] > .brk::before{content:"ON";right:auto;left:5px;background:var(--on);color:#fff}
+[aria-checked="true"] > .brk .handle{transform:translateX(28px)}
+.cnum{font:800 1.25rem/1 var(--f-display);color:var(--ink-2);text-align:center}
+.cname{display:block;font:600 1.3125rem/1.15 var(--f-display)}
+.cdesc{display:block;margin-top:.15rem;font-size:.9375rem;line-height:1.4;color:var(--ink-2)}
+.cprice{font:600 1.0625rem/1.3 var(--f-display);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.spare-write{display:flex;flex-direction:column;gap:.35rem;margin:.5rem 0 0 0}
+.spare-write label{font:600 .9375rem/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.spare-write input{width:100%;min-height:52px;padding:.5rem .875rem;background:var(--card);border:2px dashed var(--steel-edge);border-radius:4px;color:var(--pencil);font:400 1.125rem/1.4 var(--f-body)}
+.spare-write input::placeholder{color:#625e56}
+.spare-write input:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-style:solid}
+
+/* sections below the panel */
+.sec{padding:clamp(4rem,9vw,7rem) 0}
+.wrap{width:min(78rem,100% - 2*var(--gutter));margin:0 auto}
+h2{font:800 clamp(2.25rem,4.6vw,3.75rem)/.95 var(--f-display);text-transform:uppercase;margin:0 0 1rem;text-wrap:balance}
+.sec-lede{max-width:40ch;margin:0 0 1.5rem;font-size:1.1875rem;color:var(--ink-2)}
+
+.ex-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.caption{font-size:.9375rem;color:var(--ink-2);max-width:36ch}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:5.25rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-top:2px solid var(--ink)}
+.log li:last-child{border-bottom:2px solid var(--ink)}
+.log time{font:800 1.25rem/1.4 var(--f-display);font-variant-numeric:tabular-nums}
+.log p{margin:0}
+.sms{max-width:30rem;padding:.75rem 1rem;background:#fff;border-radius:16px 16px 16px 4px;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sms.in{background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px}
+.sms small{display:block;margin-bottom:.2rem;font:600 .8125rem/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+
+.spec{background:var(--label);border:2px solid var(--ink);border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.2),0 16px 32px -20px rgba(0,0,0,.55)}
+.spec h2{margin:0;padding:.9rem clamp(1rem,3vw,1.75rem);background:var(--ink);color:#fff;font-size:clamp(1.75rem,3.4vw,2.75rem)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{padding:clamp(1.25rem,2.5vw,1.75rem)}
+.steps li+li{border-left:2px solid var(--ink)}
+.steps li::before{counter-increment:step;content:counter(step);display:block;margin-bottom:.75rem;font:800 3rem/1 var(--f-display);color:var(--on-dk)}
+.steps h3{margin:0 0 .5rem;font:800 1.5rem/1.1 var(--f-display);text-transform:uppercase}
+.steps p{margin:0;color:var(--ink-2)}
+
+.plate{position:relative;padding:clamp(1.5rem,4vw,3rem);background:var(--grain),linear-gradient(155deg,var(--steel-lt),var(--steel) 70%);border:2px solid var(--steel-edge);border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 16px 32px -20px rgba(0,0,0,.55)}
+h2.stamp{display:inline-block;margin:0 0 1.5rem;padding:.5rem .875rem .4rem;background:var(--ink);color:#fff;border-radius:4px;font-size:clamp(1.75rem,3.4vw,2.75rem)}
+.who-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.who .big{margin:0;font:600 clamp(1.5rem,3vw,2.375rem)/1.2 var(--f-display)}
+.who-grid p{margin:0 0 1rem}
+
+.book{background:var(--ink);color:#fff}
+.book-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.book p{max-width:42ch;color:#e3e6e4}
+.book .btn-light{margin:.5rem 0 1.5rem;color:var(--ink)}
+.nw{white-space:nowrap}
+.book a{color:#fff}
+.book :focus-visible{outline-color:#fff}
+.form{display:grid;gap:1rem;padding:clamp(1.25rem,3vw,2rem);background:var(--steel);color:var(--ink);border-radius:8px}
+.form :focus-visible{outline-color:var(--ink)}
+.field label{display:block;margin-bottom:.375rem;font:600 1rem/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.06em}
+.field input,.field textarea,.field select{width:100%;min-height:48px;padding:.7rem .875rem;background:#fff;color:var(--ink);border:2px solid var(--steel-edge);border-radius:6px;font:400 1.0625rem/1.4 var(--f-body)}
+.field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{border-color:var(--ink);outline:3px solid var(--on);outline-offset:1px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.check{display:flex;align-items:center;gap:.65rem;min-height:44px;font-weight:600}
+.check input{width:22px;height:22px;margin:0;accent-color:var(--on)}
+.form .btn{justify-self:start}
+.form-status{margin:0;font-size:.9375rem;color:var(--ink)}
+.form-status:empty{display:none}
+.form-status a{color:var(--ink);font-weight:600}
+.form .btn:disabled{background:var(--ink-2);cursor:progress}
+#picks-sum{font-weight:400}
+
+.faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.faq-side{position:sticky;top:1.5rem}
+.faq-side p{margin:0;max-width:30ch}
+.faq-list{padding:.5rem clamp(1rem,3vw,1.75rem)}
+.faq details+details{border-top:2px solid var(--ink)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:60px;padding:.875rem 0;font:800 clamp(1.25rem,2vw,1.5rem)/1.15 var(--f-display);text-transform:uppercase;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{max-width:62ch;margin:0 0 1.25rem}
+
+.foot{padding:clamp(2.5rem,6vw,4rem) 0 2.5rem;background:var(--ink);color:#c9cdca;font-size:.9375rem}
+.foot a{color:#fff}
+.foot :focus-visible{outline-color:#fff}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem clamp(2rem,5vw,5rem);align-items:start}
+.foot-brand{display:flex;align-items:center;gap:1rem;margin:0}
+.foot-brand img{width:64px;height:64px;flex:none;border-radius:14px;box-shadow:0 0 0 1px #3a3e40}
+.foot-brand strong{display:block;font:800 2rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.foot-brand span span{display:block;margin-top:.35rem;font:600 .875rem/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.1em}
+.foot-links{list-style:none;margin:0;padding:0;display:grid;gap:.25rem}
+.foot-links a,.foot-links span{display:inline-flex;align-items:center;min-height:44px;font:600 1.125rem/1.2 var(--f-display);letter-spacing:.02em}
+.foot-fine{grid-column:1/-1;margin:0;padding-top:1.5rem;border-top:1px solid #3a3e40;color:#a9aeab}
+
+@media (max-width:999px){
+  .box{grid-template-columns:minmax(0,1fr)}
+  .hinge{flex-direction:row;height:2rem}
+  .hinge span{width:64px;height:14px;background:linear-gradient(180deg,#868b88,#e6e9e7 45%,#868b88)}
+  .directory{display:none}
+  .door-in{position:static}
+  .main{order:99;position:relative;top:auto}
+  .panel.live .main{position:sticky;top:auto;bottom:.5rem}
+  .faq-side{position:static}
+  .ex-grid,.book-grid,.who-grid,.faq-grid,.foot-grid{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps li+li{border-left:0}
+  .steps li:nth-child(2n){border-left:2px solid var(--ink)}
+  .steps li:nth-child(n+3){border-top:2px solid var(--ink)}
+}
+@media (max-width:760px){
+  .top ul,.brand-sub,.sm-hide{display:none}
+  .brand-name{font-size:1.5rem;white-space:nowrap}
+  .brand img{width:40px;height:40px}
+  .brand{gap:.6rem}
+  .top .btn{padding-inline:1rem;white-space:nowrap}
+  .screw{display:none}
+}
+@media (max-width:640px){
+  .door{padding:1.25rem 1.125rem 1.5rem}
+  .hinge{height:1.25rem}
+  .main{grid-template-columns:minmax(0,1fr);padding:1rem}
+  .send{justify-content:center}
+  .panel.live .main{grid-template-columns:minmax(0,1fr) auto;padding:.75rem}
+  .panel.live .main-tot{flex-direction:column;align-items:flex-start;gap:.15rem}
+  .panel.live .main-tot p{display:flex;align-items:baseline;gap:.4rem}
+  .panel.live .tl{display:inline}
+  .panel.live .main-tot strong{font-size:1.5rem}
+  .panel.live .t-note,.panel.live .send-msg{font-size:.8125rem;line-height:1.35}
+  .panel.live .main-brk{display:none}
+  .panel.live .send{min-height:52px;padding:.5rem 1rem;font-size:1.125rem}
+  .main-tot strong{font-size:1.875rem}
+  .door-cta .btn{font-size:1.125rem;padding-inline:1rem}
+  .ties{gap:.375rem}
+  .tie{flex:1 1 0;min-width:0;padding:.5rem;font-size:1rem}
+  .tie span{font-size:.8125rem}
+  .tie span+span{display:none}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps li:nth-child(2n){border-left:0}
+  .steps li+li{border-top:2px solid var(--ink)}
+  .field-row{grid-template-columns:minmax(0,1fr)}
+  .log li{grid-template-columns:minmax(0,1fr);gap:.4rem}
+  .btn-lg{width:100%}
+}
+/* narrow panel (phones, and 1000-1180px laptops): price drops under the name */
+@container panel (max-width:32rem){
+  .brk-row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"b t" "b p";row-gap:.35rem;align-items:start}
+  .brk{grid-area:b}
+  .cnum{display:none}
+  .ctext{grid-area:t}
+  .cprice{grid-area:p;text-align:left;white-space:normal}
+  .cprice br{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#panel">Skip to prices</a>
+
+<header class="top">
+  <a class="brand" href="#top"><img src="assets/brand/suki-mark.svg" alt="" width="46" height="46"><span class="brand-text"><span class="brand-name">Suki Workflow</span><span class="brand-sub">AI automation · Austin, TX</span></span></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#panel">Prices</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <a class="btn btn-ink" href="#book"><span><span class="sm-hide">Book a </span>free check</span></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="box" aria-labelledby="hero-title">
+    <span class="screw a" aria-hidden="true"></span><span class="screw b" aria-hidden="true"></span><span class="screw c" aria-hidden="true"></span><span class="screw d" aria-hidden="true"></span>
+
+    <div class="door"><div class="door-in">
+      <h1 id="hero-title">Flip on what you want handled.</h1>
+      <p class="lede">Suki Workflow sets up AI and automation for Austin businesses. Switch on the chores you're done doing and see the starting price right away.</p>
+      <p class="door-cta"><a class="btn btn-ink btn-lg" href="#book">Book a free 20-minute check</a><span>Not sure what you need? Start here.</span></p>
+      <div class="directory" aria-hidden="true">
+        <p class="dir-title">Circuit directory</p>
+        <ol class="dir-lines" id="dir-lines"><li class="empty">Nothing on yet. Flip a breaker.</li></ol>
+      </div>
+    </div></div>
+
+    <div class="hinge" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <div class="panel" id="panel">
+      <h2 class="vh">Prices: switch on what you want</h2>
+
+      <div class="main">
+        <span class="main-label" aria-hidden="true">MAIN</span>
+        <div class="main-tot" aria-live="polite">
+          <p><span class="tl">Setup from</span><strong id="t-setup">$0</strong></p>
+          <p><span class="tl">Monthly from</span><strong id="t-mo">$0</strong></p>
+        </div>
+        <button class="send" id="send" type="button"><span class="main-brk" aria-hidden="true"><span></span><span></span></span><span>Send<span class="sm-hide"> this</span> quote</span></button>
+        <p class="t-note" id="t-note" aria-live="polite">Flip on a breaker to see a starting price.</p>
+        <p class="send-msg" id="send-msg" role="status"></p>
+      </div>
+
+      <div class="ties" role="group" aria-labelledby="ties-title">
+        <p class="ties-title" id="ties-title">Tied sets, cheaper together</p>
+        <button type="button" class="tie" aria-pressed="false" data-ids="1,3,4" data-setup="900" data-mo="249" data-label="Starter set">Starter<span>$900 + $249/mo</span><span>Breakers 1, 3, 4</span></button>
+        <button type="button" class="tie" aria-pressed="false" data-ids="2,3,4,5" data-setup="2500" data-mo="597" data-label="Growth set">Growth<span>$2,500 + $597/mo</span><span>Breakers 2 to 5</span></button>
+        <button type="button" class="tie" aria-pressed="false" data-ids="2,3,4,5,6,7,9" data-setup="5000" data-mo="899" data-label="Full build">Full build<span>from $5,000 + $899/mo</span><span>Breakers 2 to 7 + a custom job</span></button>
+      </div>
+
+      <ol class="breakers">
+        <li><button class="brk-row" type="button" role="switch" aria-checked="false" data-n="1" data-setup="300" data-mo="97" aria-labelledby="n1" aria-describedby="d1 p1">
+          <span class="brk" aria-hidden="true"><span class="handle"></span></span><span class="cnum" aria-hidden="true">1</span>
+          <span class="ctext"><span class="cname" id="n1">Text back missed calls</span><span class="cdesc" id="d1">Anyone you can't pick up for gets a text in seconds, before they call the next shop.</span></span>
+          <span class="cprice" id="p1">$300 setup<br> + $97/mo</span></button></li>
+        <li><button class="brk-row" type="button" role="switch" aria-checked="false" data-n="2" data-setup="1000" data-mo="297" aria-labelledby="n2" aria-describedby="d2 p2">
+          <span class="brk" aria-hidden="true"><span class="handle"></span></span><span class="cnum" aria-hidden="true">2</span>
+          <span class="ctext"><span class="cname" id="n2">Answer the phone, day and night</span><span class="cdesc" id="d2">An AI phone assistant picks up, answers common questions and books the job.</span></span>
+          <span class="cprice" id="p2">$1,000 setup<br> + $297/mo</span></button></li>
+        <li><button class="brk-row" type="button" role="switch" aria-checked="false" data-n="3" data-setup="500" data-mo="97" aria-labelledby="n3" aria-describedby="d3 p3">
+          <span class="brk" aria-hidden="true"><span class="handle"></span></span><span class="cnum" aria-hidden="true">3</span>
+          <span class="ctext"><span class="cname" id="n3">Bookings and reminders</span><span class="cdesc" id="d3">Customers book online and get text reminders, so fewer people no-show.</span></span>
+          <span class="cprice" id="p3">$500 setup<br> + $97/mo</span></button></li>
+        <li><button class="brk-row" type="button" role="switch" aria-checked="false" data-n="4" data-setup="300" data-mo="79" aria-labelledby="n4" aria-describedby="d4 p4">
+          <span class="brk" aria-hidden="true"><span class="handle"></span></span><span class="cnum" aria-hidden="true">4</span>
+          <span class="ctext"><span class="cname" id="n4">Get more Google reviews</span><span class="cdesc" id="d4">After each job, happy customers get a short ask with your review link.</span></span>
+          <span class="cprice" id="p4">$300 setup<br> + $79/mo</span></button></li>
+        <li><button class="brk-row" type="button" role="switch" aria-checked="false" data-n="5" data-setup="750" data-mo="149" aria-labelledby="n5" aria-describedby="d5 p5">
+          <span class="brk" aria-hidden="true"><span class="handle"></span></span><span class="cnum" aria-hidden="true">5</span>
+          <span class="ctext"><span class="cname" id="n5">Follow up on every lead</span><span class="cdesc" id="d5">New leads get a reply within minutes and polite follow-ups for a week.</span></span>
+          <span class="cprice" id="p5">$750 setup<br> + $149/mo</span></button></li>
+        <li><button class="brk-row" type="button" role="switch" aria-checked="false" data-n="6" data-setup="1500" data-mo="99" aria-labelledby="n6" aria-describedby="d6 p6">
+          <span class="brk" aria-hidden="true"><span class="handle"></span></span><span class="cnum" aria-hidden="true">6</span>
+          <span class="ctext"><span class="cname" id="n6">A new website</span><span class="cdesc" id="d6">Five fast, clean pages with a contact or booking form. Hosting and small edits included.</span></span>
+          <span class="cprice" id="p6">$1,500 setup<br> + $99/mo</span></button></li>
+        <li><button class="brk-row" type="button" role="switch" aria-checked="false" data-n="7" data-setup="500" data-mo="99" aria-labelledby="n7" aria-describedby="d7 p7">
+          <span class="brk" aria-hidden="true"><span class="handle"></span></span><span class="cnum" aria-hidden="true">7</span>
+          <span class="ctext"><span class="cname" id="n7">Chat on your website</span><span class="cdesc" id="d7">Answers visitor questions and collects their name and number for you.</span></span>
+          <span class="cprice" id="p7">$500 setup<br> + $99/mo</span></button></li>
+        <li><button class="brk-row" type="button" role="switch" aria-checked="false" data-n="8" data-setup="750" data-mo="149" data-from aria-labelledby="n8" aria-describedby="d8 p8">
+          <span class="brk" aria-hidden="true"><span class="handle"></span></span><span class="cnum" aria-hidden="true">8</span>
+          <span class="ctext"><span class="cname" id="n8">Paperwork and data entry</span><span class="cdesc" id="d8">Moves details between forms, email, spreadsheets and invoices so nobody retypes them.</span></span>
+          <span class="cprice" id="p8">from $750<br> + from $149/mo</span></button></li>
+        <li><button class="brk-row" type="button" role="switch" aria-checked="false" data-n="9" data-setup="1500" data-mo="149" data-from aria-labelledby="n9" aria-describedby="d9 p9">
+          <span class="brk" aria-hidden="true"><span class="handle"></span></span><span class="cnum" aria-hidden="true">9</span>
+          <span class="ctext"><span class="cname" id="n9">Spare: something else</span><span class="cdesc" id="d9">Boring or complicated, tell us the job. We price it after a short call.</span></span>
+          <span class="cprice" id="p9">from $1,500<br> + from $149/mo</span></button>
+          <div class="spare-write">
+            <label for="spare-text">Write in the job</label>
+            <input id="spare-text" type="text" autocomplete="off" placeholder="e.g. send invoices every Friday">
+          </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="example" aria-labelledby="ex-title">
+    <div class="wrap ex-grid">
+      <div>
+        <h2 id="ex-title">Breaker 1, on a Tuesday night</h2>
+        <p class="sec-lede">What "text back missed calls" does for a plumber, minute by minute.</p>
+        <p class="caption">This is an example of how it runs, not a real customer. Every message uses your business name and your own wording.</p>
+      </div>
+      <ol class="log">
+        <li><time>7:42 pm</time><p>A customer calls. You're under a sink and can't pick up.</p></li>
+        <li><time>7:42 pm</time><div class="sms"><small>Text sent for you</small>Sorry we missed your call! This is [your business]. What can we help with? Reply here and we'll get right back to you.</div></li>
+        <li><time>7:44 pm</time><div class="sms in"><small>Customer replies</small>Water heater is leaking in the garage.</div></li>
+        <li><time>7:44 pm</time><p>Their number and message land on your phone.</p></li>
+        <li><time>7:58 pm</time><p>You call back between jobs. They book you for 8 am instead of calling someone else.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="how" aria-labelledby="how-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="spec">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li><h3>Free 20-minute check</h3><p>We look at how calls, bookings and paperwork move through your week, by phone or in person around Austin.</p></li>
+          <li><h3>A fixed quote</h3><p>You get the price in writing before any work starts. Half the setup fee up front, half at launch.</p></li>
+          <li><h3>We build and test it</h3><p>Everything is set up in accounts you own, and we test it with you before it goes live.</p></li>
+          <li><h3>It keeps running</h3><p>The monthly fee covers the software, fixes and small changes. Three-month minimum, then month to month.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec who" aria-labelledby="who-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="plate">
+        <span class="screw a" aria-hidden="true"></span><span class="screw b" aria-hidden="true"></span><span class="screw c" aria-hidden="true"></span><span class="screw d" aria-hidden="true"></span>
+        <h2 class="stamp" id="who-title">For Austin shops, offices and crews</h2>
+        <div class="who-grid">
+          <p class="big">Plumbers, electricians and HVAC crews. Salons and barbers. Dental and chiropractic offices. Restaurants and food trucks. Auto shops, cleaners, and small law and accounting offices.</p>
+          <div>
+            <p>If the phone rings when nobody can answer, or the same paperwork eats your evenings, start with the free check.</p>
+            <p>Your chore isn't on the panel? <a href="#spare-text">Write it in the spare slot</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec book" id="book" aria-labelledby="book-title">
+    <div class="wrap book-grid">
+      <div>
+        <h2 id="book-title">Book a free <span class="nw">20-minute</span> check</h2>
+        <p>Pick a time on the calendar and we'll call you. Or tell us a little about your business with the form and we'll email you back. In person around Austin works too.</p>
+        <a class="btn btn-light btn-lg" href="https://calendar.app.google/aAa4in9GGrVyCzy86" target="_blank" rel="noopener">Pick a time now</a>
+        <p>Rather just message us? Email <a href="mailto:sukiworkflow@gmail.com">sukiworkflow@gmail.com</a> and tell us what you want built.</p>
+      </div>
+      <form class="form" id="book-form">
+        <div class="field-row">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="f-when">Best time to talk</label>
+          <select id="f-when" name="when"><option>Weekday morning</option><option>Weekday afternoon</option><option>Weekday evening</option><option>Weekend</option></select></div>
+        <div class="field"><label for="f-job">What eats most of your week?</label>
+          <textarea id="f-job" name="job" rows="4" placeholder="e.g. We miss calls while we're on jobs, and typing up quotes takes hours."></textarea></div>
+        <label class="check"><input type="checkbox" name="picks" checked> <span>Include the breakers I switched on <span id="picks-sum">(none on yet)</span></span></label>
+        <div class="vh" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-ink btn-lg" type="submit">Send my request</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="faq-side">
+        <h2 class="stamp" id="faq-title">Questions</h2>
+        <p>Didn't see yours? Email <a href="mailto:sukiworkflow@gmail.com">sukiworkflow@gmail.com</a> and ask.</p>
+      </div>
+      <div class="faq-list spec">
+        <details><summary>What is "AI automation", in plain words?<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+          <p>Software that does a repeated chore for you: answers a call, sends a text, books an appointment, fills in a form, asks for a review. We set it up, connect it to the tools you already use, and keep it running.</p></details>
+        <details><summary>Do I need to know anything technical?<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+          <p>No. You tell us how your business works. We handle the setup, testing and fixes.</p></details>
+        <details><summary>What if I don't know what I need?<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+          <p>That's what the free 20-minute check is for. We find the chore that costs you the most time or money and price that first.</p></details>
+        <details><summary>Are these the final prices?<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+          <p>They're starting prices. After the free check you get a written quote, and that's the price you pay.</p></details>
+        <details><summary>Who owns everything?<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+          <p>You do. Phone numbers, your Google profile, your domain and your customer data stay in accounts in your name.</p></details>
+        <details><summary>Can I cancel?<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+          <p>Monthly plans have a three-month minimum. After that you can cancel any month.</p></details>
+        <details><summary>Will the AI pretend to be a person?<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+          <p>No. Our phone and chat assistants say they're automated, and they hand off to you when a customer asks for a person.</p></details>
+        <details><summary>Do you only work in Austin?<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+          <p>We're based in Austin and happy to meet in person here. The work itself runs online, so we can also help businesses elsewhere.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p class="foot-brand"><img src="assets/brand/suki-mark.svg" alt="" width="64" height="64"><span><strong>Suki Workflow</strong><span>AI automation · Austin, TX</span></span></p>
+    <ul class="foot-links">
+      <li><a href="mailto:sukiworkflow@gmail.com">sukiworkflow@gmail.com</a></li>
+      <li><a href="https://calendar.app.google/aAa4in9GGrVyCzy86" target="_blank" rel="noopener">Book a free 20-minute call</a></li>
+      <li><a href="#panel">See the prices</a></li>
+    </ul>
+    <p class="foot-fine">Prices are starting prices. Your written quote is final. © 2026 Suki Workflow</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const EMAIL = 'sukiworkflow@gmail.com';
+  const BOOK = 'https://calendar.app.google/aAa4in9GGrVyCzy86';
+  // FormSubmit.co relays the form to the inbox and sends the visitor an auto-reply. Free, no server.
+  const FORM = 'https://formsubmit.co/ajax/' + EMAIL;
+  const AUTO = `Thanks for reaching out to Suki Workflow. We got your request and will email you back to set up your free 20-minute check.\n\nWant to pick a time now? Book a call here: ${BOOK}\n\nSuki Workflow\nAI automation for Austin businesses`;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const fmt = n => '$' + n.toLocaleString('en-US');
+
+  // Prices live in the HTML (data-setup / data-mo); this reads them once.
+  const rows = $$('.brk-row');
+  const C = {};
+  rows.forEach(b => C[+b.dataset.n] = { name: $('.cname', b).textContent, setup: +b.dataset.setup, mo: +b.dataset.mo, from: b.hasAttribute('data-from') });
+  const SETS = $$('.tie').map(t => ({ ids: t.dataset.ids.split(',').map(Number), setup: +t.dataset.setup, mo: +t.dataset.mo, label: t.dataset.label }));
+
+  // Cheapest first year wins: list price, or one tied set plus list price for the rest.
+  function price(on) {
+    const list = ids => ids.reduce((t, id) => ({ setup: t.setup + C[id].setup, mo: t.mo + C[id].mo }), { setup: 0, mo: 0 });
+    let best = { ...list(on), set: null };
+    for (const s of SETS) {
+      if (!s.ids.every(id => on.includes(id))) continue;
+      const rest = list(on.filter(id => !s.ids.includes(id)));
+      const p = { setup: s.setup + rest.setup, mo: s.mo + rest.mo, set: s.label };
+      if (p.setup + 12 * p.mo < best.setup + 12 * best.mo) best = p;
+    }
+    return best;
+  }
+  // Self-check of the money math against the business plan's menu.
+  [[[], 0, 0], [[1], 300, 97], [[1, 2], 1300, 394], [[1, 3, 4], 900, 249], [[1, 3, 4, 6], 2400, 348],
+   [[2, 3, 4, 5], 2500, 597], [[1, 2, 3, 4, 5], 2650, 695], [[2, 3, 4, 5, 6, 7, 9], 5000, 899], [[9], 1500, 149]]
+    .forEach(([on, s, m]) => { const p = price(on); console.assert(p.setup === s && p.mo === m, 'price check failed', on, p); });
+
+  const spareText = $('#spare-text');
+  const spareRow = $('.brk-row[data-n="9"]');
+  const onIds = () => rows.filter(b => b.getAttribute('aria-checked') === 'true').map(b => +b.dataset.n);
+  const lineName = id => id === 9 ? 'Something else: ' + (spareText.value.trim() || "I'll explain") : C[id].name;
+
+  function render() {
+    const on = onIds(), p = price(on);
+    $('#panel').classList.toggle('live', on.length > 0);
+    $('#t-setup').textContent = fmt(p.setup);
+    $('#t-mo').textContent = fmt(p.mo);
+    $('#t-note').textContent = !on.length ? 'Flip on a breaker to see a starting price.'
+      : (p.set ? p.set + ' price.' : 'Starting price.') + ' Your written quote is final.';
+    $$('.tie').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.ids.split(',').every(id => on.includes(+id)))));
+    $('#send-msg').textContent = '';
+    $('#picks-sum').textContent = on.length ? `(${on.length} on: setup from ${fmt(p.setup)}, then from ${fmt(p.mo)}/mo)` : '(none on yet)';
+    const dir = $('#dir-lines');
+    const keep = new Map([...dir.children].map(li => [li.dataset.n, li]));
+    dir.replaceChildren(...(on.length ? on.map(id => {
+      const li = keep.get(String(id)) || document.createElement('li');
+      li.dataset.n = id;
+      const n = document.createElement('span'); n.className = 'dn'; n.textContent = id;
+      const t = document.createElement('span'); t.textContent = lineName(id);
+      li.replaceChildren(n, t);
+      return li;
+    }) : [Object.assign(document.createElement('li'), { className: 'empty', textContent: 'Nothing on yet. Flip a breaker.' })]));
+  }
+
+  rows.forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true'));
+    render();
+  }));
+  // A tie flips its breakers together: all on, or (if already all on) all off. Other picks stay.
+  $$('.tie').forEach(t => t.addEventListener('click', () => {
+    const ids = t.dataset.ids.split(',').map(Number), on = onIds(), next = String(!ids.every(id => on.includes(id)));
+    rows.forEach(b => { if (ids.includes(+b.dataset.n)) b.setAttribute('aria-checked', next); });
+    render();
+  }));
+  spareText.addEventListener('input', () => {
+    spareRow.setAttribute('aria-checked', String(spareText.value.trim() !== ''));
+    render();
+  });
+
+  function quote() {
+    const on = onIds();
+    if (!on.length) return '';
+    const p = price(on);
+    return on.map(id => `- ${id}. ${lineName(id)} (${C[id].from ? 'from ' : ''}${fmt(C[id].setup)} setup + ${C[id].from ? 'from ' : ''}${fmt(C[id].mo)}/mo)`).join('\n')
+      + `\n\nStarting total: setup from ${fmt(p.setup)}, then from ${fmt(p.mo)}/mo${p.set ? ` (${p.set} price)` : ''}`;
+  }
+  const link = (href, text) => Object.assign(document.createElement('a'), { href, target: '_blank', rel: 'noopener', textContent: text });
+  // Backup when the form service can't be reached: the visitor's email app, Gmail on the web, or a copy of the text.
+  function mail(status, subject, body) {
+    const q = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const m = Object.assign(document.createElement('a'), { href: `mailto:${EMAIL}?${q}`, textContent: 'email it from your mail app' });
+    const g = link(`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, 'open it in Gmail');
+    const c = Object.assign(document.createElement('button'), { type: 'button', className: 'linkish', textContent: 'copy the details' });
+    c.addEventListener('click', () => Promise.resolve().then(() => navigator.clipboard.writeText(`To: ${EMAIL}\nSubject: ${subject}\n\n${body}`))
+      .then(() => { status.textContent = `Copied. Paste it into an email to ${EMAIL}.`; }, () => { status.textContent = `Copying didn't work here. Email ${EMAIL} and tell us what you need.`; }));
+    status.replaceChildren("That didn't go through. You can ", m, ', ', g, ', or ', c, '.');
+  }
+
+  // MAIN's send hands the quote to the booking form, so every request goes through one place.
+  $('#send').addEventListener('click', () => {
+    if (!onIds().length) {
+      $('#send-msg').textContent = 'Nothing is switched on yet. Flip on a breaker or write in a job, then send.';
+      rows[0].focus();
+      return;
+    }
+    const f = $('#book-form');
+    f.elements.picks.checked = true;
+    $('#book').scrollIntoView();
+    f.elements.name.focus({ preventScroll: true });
+  });
+
+  $('#book-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, v = n => f.elements[n].value.trim(), status = $('#form-status'), btn = $('button[type=submit]', f);
+    const q = f.elements.picks.checked ? quote() : '';
+    const subject = `Free check request: ${v('business') || v('name')}`;
+    const body = [`Name: ${v('name')}`, `Business: ${v('business') || '-'}`, `Email: ${v('email')}`, `Phone: ${v('phone') || '-'}`, `Best time: ${v('when')}`,
+      '', 'What eats most of our week:', v('job') || '-', ...(q ? ['', 'Breakers I switched on:', q] : [])].join('\n');
+    btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = '';
+    try {
+      const r = await fetch(FORM, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({ name: v('name'), business: v('business') || '-', email: v('email'), phone: v('phone') || '-', best_time: v('when'),
+          what_eats_the_week: v('job') || '-', breakers: q || '-', _subject: subject, _template: 'table', _captcha: 'false', _honey: v('_honey'), _autoresponse: AUTO }) });
+      const j = await r.json();
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      const to = v('email');
+      f.reset();
+      status.replaceChildren(`Sent. We'll email ${to} back soon. Want a time now? `, link(BOOK, 'Pick one on the calendar'), '.');
+    } catch (err) {
+      console.warn('form send failed', err);
+      mail(status, subject, body);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Send my request';
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Only the public site is tracked. Plans and design notes stay local.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/robots.txt
+!/assets/
+/assets/brand/render.html

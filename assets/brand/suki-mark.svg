@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Suki Workflow">
+  <defs>
+    <linearGradient id="sk-h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a3a8a5"/>
+      <stop offset="1" stop-color="#4f5355"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#161718"/>
+  <rect x="8.75" y="16.75" width="46.5" height="30.5" rx="6" fill="#26282a" stroke="#474b4d" stroke-width="1.5"/>
+  <rect x="13" y="22" width="15" height="20" rx="2.5" fill="#d63f18"/>
+  <rect x="31" y="19.5" width="20" height="25" rx="3.5" fill="url(#sk-h)"/>
+  <rect x="32.5" y="20.75" width="17" height="1.5" rx=".75" fill="#e3e6e4" opacity=".55"/>
+  <rect x="37.6" y="26" width="1.6" height="13" rx=".8" fill="#3b3f40" opacity=".7"/>
+  <rect x="42.8" y="26" width="1.6" height="13" rx=".8" fill="#3b3f40" opacity=".7"/>
+</svg>
