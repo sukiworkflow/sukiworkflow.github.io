@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suki Workflow · AI automation for service businesses across the US</title>
-<meta name="claude:search" content="A one-page website for Suki Workflow, a remote AI automation firm for plumbers, electricians, HVAC crews and other service businesses anywhere in the US. A signal-orange opening with a wiring diagram that shows a missed call turning into a booked job, a spec sheet of numbered service units with prices and switches, a live starting total, and a form to book a free 20-minute check.">
+<meta name="claude:search" content="A one-page website for Suki Workflow, a remote AI automation firm for plumbers, electricians, HVAC crews and other service businesses anywhere in the US. A signal-orange opening with a wiring diagram that shows a missed call turning into a booked job, a missed-call cost calculator, a spec sheet of numbered service units with prices and switches, a live starting total, and a form to book a free 20-minute check.">
 <meta name="description" content="Suki Workflow sets up AI phone answering, missed-call text-back, booking reminders, review requests, websites and custom automations for service businesses anywhere in the US. Built remotely. Starting prices shown up front.">
 <meta name="theme-color" content="#e5522a">
 <link rel="canonical" href="https://sukiworkflow.github.io/">
@@ -257,8 +257,30 @@ h2{margin:0 0 1rem;font-size:clamp(2rem,4vw,3.5rem);line-height:.98;letter-spaci
   .u-setup .lbl{display:inline}
   .spare{padding:0 .9rem 1.25rem}
 }
+/* ---------- missed-call cost: the visitor's own numbers, worked out on the page ---------- */
+.cost{padding-bottom:0}
+.cost-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.5rem clamp(2rem,5vw,5.5rem);align-items:start}
+.cost-copy h2{max-width:14ch}
+.calc{margin:0;border:2px solid var(--ink);border-radius:2px;background:var(--white)}
+.calc-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;align-items:end;padding:clamp(1.25rem,2.6vw,2rem) clamp(1rem,2.4vw,2rem)}
+.calc input,.calc select{font-variant-numeric:tabular-nums}
+.pre{position:relative}
+.pre span{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);font-weight:700;pointer-events:none}
+.pre input{padding-left:1.75rem}
+.calc-out{display:block;padding:clamp(1.25rem,2.6vw,2rem) clamp(1rem,2.4vw,2rem);border-top:2px solid var(--ink);background:var(--tint)}
+.calc-out p{margin:0}
+.calc-sum{max-width:24ch;font-weight:700;font-stretch:112%;font-size:clamp(1.375rem,2.4vw,2rem);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.calc-sum b{font-weight:800;font-stretch:125%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-sub{margin-top:.6rem!important;max-width:52ch;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.calc-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;border-top:2px solid var(--ink)}
+.calc-foot p{margin:0;align-self:center;padding:.6rem clamp(1rem,2.4vw,2rem);font-size:.875rem;line-height:1.35}
+.calc-go{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:56px;padding:0 1.35rem;background:var(--ink);color:var(--paper);border:0;font:700 1rem/1.1 var(--f);font-stretch:112%;cursor:pointer;transition:background-color .2s}
+.calc-go:hover{background:var(--ink-3)}
+.calc-go svg{transition:transform .3s var(--ease)}
+.calc-go:hover svg{transform:translateX(4px)}
+
 @media (max-width:1060px){
-  .hero-grid,.sheet-head,.how-head,.book-grid,.who-grid,.faq-grid,.foot-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid,.sheet-head,.how-head,.book-grid,.who-grid,.faq-grid,.foot-grid,.cost-grid{grid-template-columns:minmax(0,1fr)}
   .hero-grid{gap:2.5rem}
   .sheet-grid{grid-template-columns:minmax(0,1fr)}
   .total{position:relative;top:auto}
@@ -275,6 +297,9 @@ h2{margin:0 0 1rem;font-size:clamp(2rem,4vw,3.5rem);line-height:.98;letter-spaci
   .brand b{font-size:1.125rem}
   .brand img{width:38px;height:38px}
   .kits{grid-template-columns:minmax(0,1fr)}
+  .calc-in{grid-template-columns:minmax(0,1fr)}
+  .calc-foot{grid-template-columns:minmax(0,1fr)}
+  .calc-go{border-top:2px solid var(--ink)}
   .field-row{grid-template-columns:minmax(0,1fr)}
   .btn-lg{width:100%}
   .cta{gap:.25rem}
@@ -370,6 +395,30 @@ h2{margin:0 0 1rem;font-size:clamp(2rem,4vw,3.5rem);line-height:.98;letter-spaci
   </section>
   </main>
 </div>
+
+<section class="sec cost" id="cost" aria-labelledby="cost-title">
+  <div class="wrap cost-grid">
+    <div class="cost-copy">
+      <h2 id="cost-title">What missed calls cost you.</h2>
+      <p class="sec-lede">Put in your own numbers. The math runs on this page, and nothing gets sent.</p>
+    </div>
+    <form class="calc" id="calc" novalidate>
+      <div class="calc-in">
+        <div class="field"><label for="c-miss">Calls you miss in a week</label><input id="c-miss" type="number" inputmode="numeric" min="0" max="999" step="1" value="5"></div>
+        <div class="field"><label for="c-rate">How many would have booked</label><select id="c-rate"><option value="2">1 in 2</option><option value="3" selected>1 in 3</option><option value="4">1 in 4</option><option value="5">1 in 5</option></select></div>
+        <div class="field"><label for="c-job">Your average job</label><div class="pre"><span aria-hidden="true">$</span><input id="c-job" type="number" inputmode="numeric" min="0" max="99999" step="10" value="350"></div></div>
+      </div>
+      <output class="calc-out" for="c-miss c-rate c-job" aria-live="polite">
+        <p class="calc-sum">That's about <b id="calc-sum">$2,530 a month</b> in work going to the next shop.</p>
+        <p class="calc-sub" id="calc-sub">One saved $350 job pays for about 3 months of text-back (SW-01, $97 a month).</p>
+      </output>
+      <div class="calc-foot">
+        <p>The starting numbers are examples. A month here is 4.33 weeks.</p>
+        <button class="calc-go" type="button" id="calc-go">Switch on SW-01 <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h12M9.5 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
 
 <section class="sec sheet" id="units" aria-labelledby="units-title">
   <div class="wrap">
@@ -682,6 +731,27 @@ h2{margin:0 0 1rem;font-size:clamp(2rem,4vw,3.5rem);line-height:.98;letter-spaci
     f.elements.picks.checked = true;
     $('#book').scrollIntoView();
     f.elements.name.focus({ preventScroll: true });
+  });
+
+  // Missed-call cost: the visitor's own numbers. Nothing leaves the page.
+  const cMiss = $('#c-miss'), cRate = $('#c-rate'), cJob = $('#c-job'), SW1 = 97;
+  const lostPerMonth = (miss, oneIn, job) => Math.round(Math.max(0, miss) * 52 / 12 / oneIn * Math.max(0, job) / 10) * 10;
+  console.assert(lostPerMonth(5, 3, 350) === 2530 && lostPerMonth(0, 3, 350) === 0 && lostPerMonth(-4, 2, 300) === 0, 'cost check failed');
+  function cost() {
+    const job = Math.max(0, +cJob.value || 0), months = Math.floor(job / SW1);
+    $('#calc-sum').textContent = fmt(lostPerMonth(+cMiss.value || 0, +cRate.value, job)) + ' a month';
+    $('#calc-sub').textContent = months >= 1
+      ? `One saved ${fmt(job)} job pays for about ${months} month${months > 1 ? 's' : ''} of text-back (SW-01, ${fmt(SW1)} a month).`
+      : `Text-back (SW-01) is ${fmt(SW1)} a month.`;
+  }
+  [cMiss, cRate, cJob].forEach(el => el.addEventListener('input', cost));
+  $('#calc').addEventListener('submit', e => e.preventDefault());
+  cost();
+  $('#calc-go').addEventListener('click', () => {
+    const u = $('.unit[data-n="1"]');
+    if (u.getAttribute('aria-checked') !== 'true') u.click();
+    u.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' });
+    u.focus({ preventScroll: true });
   });
 
   $('#book-form').addEventListener('submit', async e => {
