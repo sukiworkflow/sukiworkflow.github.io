@@ -524,7 +524,7 @@ h2{margin:0 0 1rem;font-size:clamp(2rem,4vw,3.5rem);line-height:.98;letter-spaci
   <div class="wrap">
     <h2 id="who-title">For crews who can't stop to answer the phone.</h2>
     <div class="who-grid">
-      <p class="big">Plumbers, electricians and HVAC crews. Salons and barbers. Dental and chiropractic offices. Restaurants and food trucks. Auto shops, cleaners, and small law and accounting offices.</p>
+      <p class="big"><a href="/plumbers/">Plumbers</a>, <a href="/electricians/">electricians</a> and <a href="/hvac/">HVAC crews</a>. Salons and barbers. Dental and chiropractic offices. Restaurants and food trucks. Auto shops, cleaners, and small law and accounting offices.</p>
       <div class="who-side">
         <p>Anywhere in the US. If the phone rings when nobody can answer, or the same paperwork eats your evenings, start with the free check.</p>
         <p>Your chore isn't on the sheet? <a href="#spare-text">Write it in</a>.</p>
@@ -765,7 +765,7 @@ h2{margin:0 0 1rem;font-size:clamp(2rem,4vw,3.5rem);line-height:.98;letter-spaci
     try {
       const r = await fetch(FORM, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(15000),
         body: JSON.stringify({ name: v('name'), business: v('business') || '-', email: v('email'), phone: v('phone') || '-', best_time: v('when'),
-          what_eats_the_week: v('job') || '-', units: q || '-', _subject: subject, _template: 'table', _captcha: 'false', _honey: v('_honey'), _autoresponse: AUTO }) });
+          what_eats_the_week: v('job') || '-', units: q || '-', page: location.pathname, _subject: subject, _template: 'table', _captcha: 'false', _honey: v('_honey'), _autoresponse: AUTO }) });
       const j = await r.json();
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       const to = v('email');
